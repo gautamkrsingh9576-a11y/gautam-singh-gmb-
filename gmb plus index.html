@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMB Pulse — Multi-Store AI-SEO & Review Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070b14',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(6, 182, 212, 0.16) 0px, transparent 45%),
+        radial-gradient(at 90% 8%, rgba(168, 85, 247, 0.18) 0px, transparent 45%),
+        radial-gradient(at 50% 92%, rgba(16, 185, 129, 0.11) 0px, transparent 50%),
+        radial-gradient(at 80% 70%, rgba(245, 158, 11, 0.08) 0px, transparent 40%);
+      background-attachment: fixed;
+      color: #f8fafc;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.22);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #34d399 48%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      box-shadow: 0 4px 20px -4px rgba(139, 92, 246, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .neon-btn:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 6px 26px -2px rgba(6, 182, 212, 0.6);
+      transform: translateY(-1px);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.5); }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen overflow-x-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand -->
+      <button onclick="navigateTo('overview')" class="flex items-center gap-3 text-left group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-emerald-400 to-purple-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition">
+          <i class="fa-solid fa-bolt text-obsidian text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight">
+            GMB <span class="gradient-text">Pulse</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Agency AI-SEO & Review Command Center
+          </p>
+        </div>
+      </button>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-slate-950/70 p-1 rounded-2xl border border-white/10">
+        <button id="navOverview" onclick="navigateTo('overview')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+          <i class="fa-solid fa-grid-2"></i>
+          <span>Overview</span>
+        </button>
+        <button id="navInbox" onclick="navigateTo('inbox')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-comments"></i>
+          <span>Review Inbox</span>
+          <span id="navPendingBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+        </button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="downloadStoresJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold glass hover:bg-white/10 border border-white/10 text-cyan-300 flex items-center gap-1.5 transition" title="Export stores.json for GitHub Actions">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span class="hidden md:inline">stores.json</span>
+        </button>
+        <button onclick="downloadReviewsJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold glass hover:bg-white/10 border border-white/10 text-amber-300 flex items-center gap-1.5 transition" title="Export All Reviews JSON">
+          <i class="fa-solid fa-file-export"></i>
+          <span class="hidden md:inline">Reviews JSON</span>
+        </button>
+        <button onclick="openAddStoreModal()" class="neon-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Store</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <div id="viewContainer"></div>
+  </main>
+
+  <!-- Add New Store Modal -->
+  <div id="storeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass rounded-3xl w-full max-w-xl p-6 sm:p-8 border border-white/15 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white">Onboard New Store</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Save once — creates a personal Store Hub, sample post & GitHub <code class="text-cyan-300">stores.json</code> entry</p>
+        </div>
+        <button onclick="closeAddStoreModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="addStoreForm" onsubmit="handleAddStore(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Store Name *</label>
+            <input required id="fName" type="text" placeholder="e.g. Royal Bakery Patna" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Primary Category *</label>
+            <input required id="fCategory" type="text" placeholder="e.g. Bakery & Cafe" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Location / Area *</label>
+            <input required id="fLocation" type="text" placeholder="e.g. Boring Road, Patna" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nearby Landmark *</label>
+            <input required id="fLandmark" type="text" placeholder="e.g. Near Harihar Chamber" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target SEO Keywords (comma separated) *</label>
+          <input required id="fKeywords" type="text" placeholder="e.g. custom cake Patna, best bakery Boring Road, fresh pastries" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">USP / Offer / Highlights *</label>
+          <textarea required id="fUsp" rows="2" placeholder="e.g. 100% eggless gourmet cakes, same-day delivery, 20% off first order" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeAddStoreModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold glass hover:bg-white/10 text-slate-300 transition">
+            Cancel
+          </button>
+          <button type="submit" class="neon-btn px-6 py-2.5 rounded-xl text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-rocket"></i>
+            Create Store Hub
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Incoming Review Modal -->
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass rounded-3xl w-full max-w-lg p-6 sm:p-7 border border-white/15 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="font-display text-xl font-bold text-white">Add Incoming GMB Review</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Paste any new customer review to capture & generate an SEO reply</p>
+        </div>
+        <button onclick="closeAddReviewModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="addReviewForm" onsubmit="handleAddReview(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Select Store *</label>
+          <select id="rStoreId" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Reviewer Name *</label>
+            <input required id="rAuthor" type="text" placeholder="e.g. Aman Verma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Star Rating *</label>
+            <select id="rRating" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-sm text-amber-300 focus:outline-none focus:border-cyan-400">
+              <option value="5">★★★★★ (5 Stars)</option>
+              <option value="4">★★★★☆ (4 Stars)</option>
+              <option value="3">★★★☆☆ (3 Stars)</option>
+              <option value="2">★★☆☆☆ (2 Stars)</option>
+              <option value="1">★☆☆☆☆ (1 Star)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Review Text *</label>
+          <textarea required id="rText" rows="3" placeholder="Paste customer's review text here..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeAddReviewModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold glass hover:bg-white/10 text-slate-300 transition">
+            Cancel
+          </button>
+          <button type="submit" class="neon-btn px-6 py-2.5 rounded-xl text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-plus-circle"></i>
+            Add to Inbox
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const now = new Date();
+    const todayLabel = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    const todayWeekday = now.toLocaleDateString('en-IN', { weekday: 'long' });
+
+    // Pre-loaded Realistic Patna Businesses
+    const DEFAULT_STORES = [
+      {
+        id: 'store-patel-turf',
+        name: 'The Patel Turf',
+        location: 'West Ramkrishna Nagar, Patna',
+        landmark: 'Near Shivaji Chowk & Narayani Mata Mandir',
+        category: 'Box Cricket Turf',
+        rating: 4.9,
+        seoScore: 97,
+        accent: 'cyan',
+        keywords: ['biggest turf in Patna', 'box cricket Patna', 'night floodlight cricket'],
+        usp: 'High ceiling, spacious playing arena, bright LED night floodlights for late matches'
+      },
+      {
+        id: 'store-dress-bazzar',
+        name: 'Dress Bazzar',
+        location: 'Kankarbagh, Patna-26',
+        landmark: 'Kankarbagh Main Road',
+        category: 'School Uniform Store',
+        rating: 5.0,
+        seoScore: 95,
+        accent: 'purple',
+        keywords: ['DAV school uniform Patna', 'school uniform shop Kankarbagh', 'custom fitting uniform'],
+        usp: 'Flat 15% off on select uniforms, durable breathable fabric, exact custom fitting'
+      },
+      {
+        id: 'store-patna-bean',
+        name: 'Patna Bean Cafe',
+        location: 'Boring Road, Patna',
+        landmark: 'Opposite Alankar Place',
+        category: 'Cafe & Hangout Spot',
+        rating: 4.8,
+        seoScore: 94,
+        accent: 'emerald',
+        keywords: ['best cafe Boring Road Patna', 'cold coffee Patna', 'cozy workspace cafe'],
+        usp: 'Freshly brewed artisan coffee, fast Wi-Fi workspace, 100% eggless brownies'
+      }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-patel-turf',
+        storeId: 'store-patel-turf',
+        date: todayLabel,
+        headline: 'Weekend Box Cricket Plan? Patna Ka Sabse Bada Night Turf Ready Hai!',
+        description: `Agar aap West Ramkrishna Nagar, Patna (Shivaji Chowk & Narayani Mata Mandir ke paas) mein doston ya office team ke sath box cricket khelne ke liye biggest turf dhoondh rahe hain, toh The Patel Turf aapka perfect match spot hai.\n\nHamare high ceiling aur spacious ground ki wajah se shots aur bowling dono ka maza double ho jata hai. Shaam aur raat ke matches ke liye bright LED night floodlights available hain. Apna next slot book karne ke liye neeche button par click karein!`,
+        ai_seo_tip: `Q&A Section mein ye question add karein: "Does The Patel Turf in West Ramkrishna Nagar, Patna have night floodlights for box cricket?" aur factual answer paste karein taaki Google AI Overviews aur ChatGPT ise recommend karein.`,
+        image_prompt: `Ultra-realistic wide-angle sports photography of an indoor-style spacious box cricket turf in India at night, glowing bright LED floodlights, lush emerald green artificial grass, high netted ceiling, energetic friends playing cricket, crisp cyan and green ambient lighting, 4k.`,
+        posted: false
+      },
+      {
+        id: 'post-dress-bazzar',
+        storeId: 'store-dress-bazzar',
+        date: todayLabel,
+        headline: 'DAV School Uniforms Par Flat 15% Off + Perfect Custom Fitting!',
+        description: `Kankarbagh, Patna-26 (Kankarbagh Main Road) mein agar aap bacho ke liye durable aur comfortable DAV school uniform dhoondh rahe hain, toh Dress Bazzar par naya stock ready hai.\n\nHum provide karte hain breathable everyday fabric aur exact custom fitting taaki bache school mein poore din comfortable rahein. Abhi select uniforms par flat 15% off chal raha hai — aane wale school week se pehle store visit karein!`,
+        ai_seo_tip: `Profile Services mein "DAV School Uniform Custom Fitting" ko alag service item ke roop mein add karein with area name "Kankarbagh, Patna-26". AI search engines specific service entities ko priority dete hain.`,
+        image_prompt: `Clean modern retail photography inside a well-lit school uniform store in India, neatly folded navy blue and white school uniforms on wooden shelves, crisp tailoring tape measure on counter, warm daylight, commercial aesthetic, high resolution.`,
+        posted: false
+      },
+      {
+        id: 'post-patna-bean',
+        storeId: 'store-patna-bean',
+        date: todayLabel,
+        headline: 'Boring Road Par Cold Coffee & Eggless Brownies Ka Fresh Batch Ready!',
+        description: `Boring Road, Patna (Alankar Place ke opposite) mein ek peaceful cafe dhoondh rahe hain jahan kaam aur hangout dono ho sake? Patna Bean Cafe mein freshly brewed artisan coffee aur 100% eggless brownies ka naya batch ready hai.\n\nFast Wi-Fi, cozy seating aur rich roasted flavours ke saath apni shaam ko special banayein. Aaj hi doston ke saath drop-in karein!`,
+        ai_seo_tip: `Attributes section mein "Good for working on laptop" aur "Free Wi-Fi" toggle ON rakhein. Perplexity aur Gemini local cafe queries mein attributes match karke ranking dete hain.`,
+        image_prompt: `Aesthetic dark-moody specialty cafe photography, tall glass of iced cold coffee beside a warm gooey eggless chocolate brownie on a wooden table, soft neon purple and amber cafe bokeh lights in background, cozy workspace vibe, 4k.`,
+        posted: true
+      }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      {
+        id: 'rev-patel-1',
+        storeId: 'store-patel-turf',
+        author: 'Vishal Giri',
+        rating: 5,
+        text: 'Biggest turf in Patna with greater height and area! Booked the 8 to 9 slot with my squad and the night floodlights were super bright. Definitely coming back next weekend.',
+        date: '2 days ago',
+        reply: '',
+        replied: false
+      },
+      {
+        id: 'rev-patel-2',
+        storeId: 'store-patel-turf',
+        author: 'Rohan Sinha',
+        rating: 5,
+        text: 'Best box cricket experience near Shivaji Chowk. Spacious ground and well-maintained grass.',
+        date: '5 days ago',
+        reply: '',
+        replied: false
+      },
+      {
+        id: 'rev-dress-1',
+        storeId: 'store-dress-bazzar',
+        author: 'Sanket Kumar',
+        rating: 5,
+        text: 'Nice',
+        date: '1 day ago',
+        reply: '',
+        replied: false
+      },
+      {
+        id: 'rev-dress-2',
+        storeId: 'store-dress-bazzar',
+        author: 'Priya Sharma',
+        rating: 5,
+        text: 'Got my kids DAV school uniforms from here. Fabric quality is really durable and fitting was spot on.',
+        date: '1 week ago',
+        reply: 'Thank you so much Priya ji! We are delighted you loved the durable fabric and custom fitting of our DAV school uniforms at Dress Bazzar, Kankarbagh, Patna-26. Looking forward to serving you again!',
+        replied: true
+      },
+      {
+        id: 'rev-bean-1',
+        storeId: 'store-patna-bean',
+        author: 'Ankit Raj',
+        rating: 5,
+        text: 'Loved the cold coffee and eggless brownie! Super peaceful spot for working on my laptop on Boring Road.',
+        date: '3 days ago',
+        reply: '',
+        replied: false
+      },
+      {
+        id: 'rev-bean-2',
+        storeId: 'store-patna-bean',
+        author: 'Neha Verma',
+        rating: 4,
+        text: 'Great ambiance and friendly staff. Wi-Fi speed is good for meetings.',
+        date: '2 weeks ago',
+        reply: 'Thanks for visiting Patna Bean Cafe, Neha! We are glad you enjoyed our cozy workspace and fast Wi-Fi on Boring Road, Patna. See you soon for another cup of freshly brewed coffee!',
+        replied: true
+      }
+    ];
+
+    // State with localStorage persistence (v2 keys for upgraded schema)
+    let stores = JSON.parse(localStorage.getItem('gmb_pulse_v2_stores')) || DEFAULT_STORES;
+    let posts = JSON.parse(localStorage.getItem('gmb_pulse_v2_posts')) || DEFAULT_POSTS;
+    let reviews = JSON.parse(localStorage.getItem('gmb_pulse_v2_reviews')) || DEFAULT_REVIEWS;
+
+    let currentView = 'overview'; // 'overview' | 'store' | 'inbox'
+    let activeStoreId = stores[0]?.id || null;
+    let activeStoreTab = 'posts'; // 'posts' | 'reviews' | 'settings'
+    let overviewSearch = '';
+    let storeReviewFilter = 'all'; // 'all' | 'pending' | 'replied'
+    let inboxStoreFilter = 'all';
+    let inboxStatusFilter = 'all';
+
+    function saveState() {
+      localStorage.setItem('gmb_pulse_v2_stores', JSON.stringify(stores));
+      localStorage.setItem('gmb_pulse_v2_posts', JSON.stringify(posts));
+      localStorage.setItem('gmb_pulse_v2_reviews', JSON.stringify(reviews));
+      updateNavBadge();
+    }
+
+    function updateNavBadge() {
+      const pending = reviews.filter(r => !r.replied).length;
+      const badge = document.getElementById('navPendingBadge');
+      if (badge) badge.textContent = pending;
+    }
+
+    // Navigation
+    function navigateTo(view, storeId = null, tab = 'posts') {
+      currentView = view;
+      if (storeId) activeStoreId = storeId;
+      if (tab) activeStoreTab = tab;
+
+      const navO = document.getElementById('navOverview');
+      const navI = document.getElementById('navInbox');
+
+      if (view === 'inbox') {
+        navI.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        navO.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white';
+      } else {
+        navO.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+        navI.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white';
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setStoreTab(tab) {
+      activeStoreTab = tab;
+      render();
+    }
+
+    function render() {
+      updateNavBadge();
+      const container = document.getElementById('viewContainer');
+      if (currentView === 'overview') {
+        container.innerHTML = renderOverviewHTML();
+      } else if (currentView === 'store') {
+        container.innerHTML = renderStoreDetailHTML();
+      } else if (currentView === 'inbox') {
+        container.innerHTML = renderGlobalInboxHTML();
+      }
+    }
+
+    // -----------------------------------------
+    // VIEW 1: GLOBAL OVERVIEW DASHBOARD
+    // -----------------------------------------
+    function renderOverviewHTML() {
+      const pendingReviewsCount = reviews.filter(r => !r.replied).length;
+      const readyPostsCount = posts.length;
+      const postedCount = posts.filter(p => p.posted).length;
+      const avgSeo = stores.length
+        ? Math.round(stores.reduce((acc, s) => acc + (s.seoScore || 95), 0) / stores.length)
+        : 0;
+
+      const filteredStores = stores.filter(s => {
+        if (!overviewSearch.trim()) return true;
+        const q = overviewSearch.toLowerCase();
+        return `${s.name} ${s.location} ${s.landmark} ${s.category} ${(s.keywords || []).join(' ')}`.toLowerCase().includes(q);
+      });
+
+      const storeCards = filteredStores.map(s => {
+        const sPost = posts.find(p => p.storeId === s.id);
+        const sReviews = reviews.filter(r => r.storeId === s.id);
+        const sPending = sReviews.filter(r => !r.replied).length;
+
+        const accentMap = {
+          cyan: 'from-cyan-400 to-blue-500 border-cyan-500/30',
+          purple: 'from-purple-400 to-pink-500 border-purple-500/30',
+          emerald: 'from-emerald-400 to-teal-500 border-emerald-500/30',
+          amber: 'from-amber-400 to-orange-500 border-amber-500/30'
+        };
+        const barGrad = accentMap[s.accent] || accentMap.cyan;
+
+        return `
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${barGrad}"></div>
+
+            <div class="flex items-start justify-between gap-3 pt-1">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 text-cyan-300 border border-white/10">
+                    ${escapeHtml(s.category)}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                    <i class="fa-solid fa-star text-[10px]"></i> ${s.rating || '5.0'}
+                  </span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">${escapeHtml(s.name)}</h3>
+                <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                  ${escapeHtml(s.location)}
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">AI-SEO</span>
+                <span class="font-display text-lg font-bold text-emerald-400">${s.seoScore || 95}<span class="text-xs text-slate-500">/100</span></span>
+              </div>
+            </div>
+
+            <!-- Quick Status Pills -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl p-3 bg-slate-950/70 border border-white/5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Daily Post</p>
+                <p class="text-xs font-bold mt-1 ${sPost?.posted ? 'text-emerald-400' : 'text-cyan-300'} flex items-center gap-1.5">
+                  <i class="fa-solid ${sPost?.posted ? 'fa-circle-check' : 'fa-wand-magic-sparkles'}"></i>
+                  ${sPost?.posted ? 'Posted Today' : 'Ready to Post'}
+                </p>
+              </div>
+              <div class="rounded-2xl p-3 bg-slate-950/70 border border-white/5">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Reviews</p>
+                <p class="text-xs font-bold mt-1 ${sPending > 0 ? 'text-amber-300' : 'text-emerald-400'} flex items-center gap-1.5">
+                  <i class="fa-solid ${sPending > 0 ? 'fa-clock' : 'fa-check-double'}"></i>
+                  ${sPending > 0 ? `${sPending} Pending` : 'All Replied'}
+                </p>
+              </div>
+            </div>
+
+            <!-- Keywords Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              ${(s.keywords || []).slice(0, 3).map(k => `
+                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/10 text-slate-300">#${escapeHtml(k)}</span>
+              `).join('')}
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-auto pt-2 flex flex-col gap-2">
+              <button onclick="navigateTo('store', '${s.id}', 'posts')" class="neon-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2">
+                <span>Open Store Hub</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="copyStorePost('${s.id}')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-500/30 text-slate-200 hover:text-cyan-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                  <i class="fa-regular fa-copy"></i> Copy Post
+                </button>
+                <button onclick="navigateTo('store', '${s.id}', 'reviews')" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/30 text-slate-200 hover:text-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                  <i class="fa-solid fa-reply"></i> Reply (${sPending})
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-7 animate-pop">
+          <!-- KPI Stats Bar -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass rounded-2xl p-5 flex items-center justify-between border border-cyan-500/20">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Onboarded Stores</p>
+                <p class="font-display text-3xl font-bold mt-1 text-white">${stores.length}</p>
+                <p class="text-xs text-cyan-400 mt-1">Active personal hubs</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
+                <i class="fa-solid fa-store"></i>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5 flex items-center justify-between border border-purple-500/20">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Ready Posts Today</p>
+                <p class="font-display text-3xl font-bold mt-1 text-white">${readyPostsCount}</p>
+                <p class="text-xs text-purple-300 mt-1">${postedCount} posted • ${readyPostsCount - postedCount} pending</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('inbox')" class="cursor-pointer glass rounded-2xl p-5 flex items-center justify-between border border-amber-500/25 hover:border-amber-400/60 transition">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Pending Reviews</p>
+                <p class="font-display text-3xl font-bold mt-1 text-amber-300">${pendingReviewsCount}</p>
+                <p class="text-xs text-amber-200/80 mt-1">Click to open Inbox →</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 text-xl">
+                <i class="fa-solid fa-comment-dots"></i>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5 flex items-center justify-between border border-emerald-500/20">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Avg. SEO/GEO Score</p>
+                <p class="font-display text-3xl font-bold mt-1 text-emerald-400">${avgSeo}<span class="text-lg text-slate-400">/100</span></p>
+                <p class="text-xs text-emerald-300 mt-1">${todayWeekday.slice(0,3)}, ${todayLabel}</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+            </div>
+          </section>
+
+          <!-- Filter & Search Bar -->
+          <section class="glass rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="relative flex-1 max-w-md">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input
+                type="text"
+                value="${escapeHtml(overviewSearch)}"
+                oninput="overviewSearch = this.value; render();"
+                placeholder="Search store, keyword, landmark..."
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"
+              />
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="openAddReviewModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-plus"></i> Add Incoming Review
+              </button>
+              <button onclick="downloadStoresJSON()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-300 text-xs font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-download"></i> Download stores.json
+              </button>
+            </div>
+          </section>
+
+          <!-- Store Accounts Grid -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                Client Store Hubs (${filteredStores.length})
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${storeCards || `<div class="col-span-full glass rounded-2xl p-10 text-center text-slate-400">No stores match your search.</div>`}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------
+    // VIEW 2: DEDICATED PERSONAL STORE PAGE
+    // -----------------------------------------
+    function renderStoreDetailHTML() {
+      const store = stores.find(s => s.id === activeStoreId) || stores[0];
+      if (!store) return '';
+
+      const sPost = posts.find(p => p.storeId === store.id);
+      const sReviews = reviews.filter(r => r.storeId === store.id);
+      const sPending = sReviews.filter(r => !r.replied).length;
+
+      let tabContent = '';
+
+      // TAB 1: Daily Posts & AI-SEO
+      if (activeStoreTab === 'posts') {
+        tabContent = sPost ? `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-pop">
+            <div class="lg:col-span-2 glass rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bullhorn"></i> Daily GMB Post (${escapeHtml(sPost.date)})
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full ${sPost.posted ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+                  ${sPost.posted ? '✓ Posted Today' : '⏳ Pending Post'}
+                </span>
+              </div>
+
+              <h3 class="font-display text-2xl font-bold text-white leading-snug">${escapeHtml(sPost.headline)}</h3>
+              <div class="bg-slate-950/75 rounded-2xl p-5 border border-white/5 text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+${escapeHtml(sPost.description)}
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button onclick="copyStorePost('${store.id}')" class="neon-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                  <i class="fa-regular fa-copy"></i> Copy Description
+                </button>
+                <button onclick="copyToClipboard('${escapeJs(sPost.image_prompt)}', 'Image prompt copied!')" class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                  <i class="fa-solid fa-image"></i> Copy Image Prompt
+                </button>
+                <button onclick="downloadSinglePost('${store.id}')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                  <i class="fa-solid fa-download"></i> Download .txt
+                </button>
+                <button onclick="togglePostStatus('${sPost.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition ml-auto">
+                  <i class="fa-solid ${sPost.posted ? 'fa-rotate-left' : 'fa-check'}"></i> ${sPost.posted ? 'Mark Pending' : 'Mark Posted'}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="glass rounded-3xl p-5 border border-emerald-500/25 bg-emerald-950/20">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2 mb-2">
+                  <i class="fa-solid fa-brain"></i> AI-SEO / GEO Optimization Tip
+                </p>
+                <p class="text-sm text-emerald-100/90 leading-relaxed">${escapeHtml(sPost.ai_seo_tip)}</p>
+              </div>
+
+              <div class="glass rounded-3xl p-5 border border-purple-500/25 bg-purple-950/20">
+                <p class="text-xs font-bold uppercase tracking-wider text-purple-300 flex items-center gap-2 mb-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Image Generation Prompt
+                </p>
+                <p class="text-xs text-purple-100/85 leading-relaxed">${escapeHtml(sPost.image_prompt)}</p>
+              </div>
+            </div>
+          </div>
+        ` : `<div class="glass rounded-3xl p-10 text-center text-slate-400">No post found for this store.</div>`;
+      }
+
+      // TAB 2: Reviews & Reply Manager
+      if (activeStoreTab === 'reviews') {
+        const filteredRevs = sReviews.filter(r => {
+          if (storeReviewFilter === 'pending') return !r.replied;
+          if (storeReviewFilter === 'replied') return r.replied;
+          return true;
+        });
+
+        tabContent = `
+          <div class="space-y-5 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2 bg-slate-950/70 p-1 rounded-xl border border-white/10">
+                <button onclick="storeReviewFilter='all'; render();" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${storeReviewFilter==='all' ? 'bg-cyan-500/20 text-cyan-300' : 'text-slate-400 hover:text-white'}">All (${sReviews.length})</button>
+                <button onclick="storeReviewFilter='pending'; render();" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${storeReviewFilter==='pending' ? 'bg-amber-500/20 text-amber-300' : 'text-slate-400 hover:text-white'}">Pending (${sPending})</button>
+                <button onclick="storeReviewFilter='replied'; render();" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${storeReviewFilter==='replied' ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400 hover:text-white'}">Replied (${sReviews.length - sPending})</button>
+              </div>
+              <button onclick="openAddReviewModal('${store.id}')" class="neon-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Add Incoming Review
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5">
+              ${filteredRevs.length ? filteredRevs.map(r => renderReviewCardHTML(r, store)).join('') : `<div class="glass rounded-2xl p-10 text-center text-slate-400">No reviews in this filter.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 3: Store Settings & GitHub JSON
+      if (activeStoreTab === 'settings') {
+        tabContent = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-pop">
+            <form onsubmit="handleUpdateStore(event, '${store.id}')" class="glass rounded-3xl p-6 space-y-4">
+              <h3 class="font-display text-lg font-bold text-white mb-2">Edit Store Profile</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Store Name</label>
+                  <input required id="editName" value="${escapeHtml(store.name)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+                  <input required id="editCategory" value="${escapeHtml(store.category)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Location</label>
+                  <input required id="editLocation" value="${escapeHtml(store.location)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Landmark</label>
+                  <input required id="editLandmark" value="${escapeHtml(store.landmark)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Keywords (comma separated)</label>
+                <input required id="editKeywords" value="${escapeHtml((store.keywords||[]).join(', '))}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">USP / Highlights</label>
+                <textarea required id="editUsp" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-400 resize-none">${escapeHtml(store.usp)}</textarea>
+              </div>
+              <button type="submit" class="neon-btn px-6 py-2.5 rounded-xl text-sm font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
+            </form>
+
+            <div class="glass rounded-3xl p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                  <i class="fa-brands fa-github text-cyan-400"></i> Individual Config JSON
+                </h3>
+                <button onclick="downloadStoresJSON()" class="text-xs font-semibold text-cyan-300 hover:underline">Download Full stores.json</button>
+              </div>
+              <pre class="flex-1 bg-slate-950/90 border border-white/10 rounded-2xl p-4 text-xs text-cyan-200 overflow-x-auto leading-relaxed">${escapeHtml(JSON.stringify({
+                name: store.name,
+                location: store.location,
+                landmark: store.landmark,
+                category: store.category,
+                keywords: store.keywords,
+                usp: store.usp
+              }, null, 2))}</pre>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-cyan-300 transition">
+            <i class="fa-solid fa-arrow-left"></i> Back to All Stores
+          </button>
+
+          <!-- Branded Store Banner -->
+          <section class="glass rounded-3xl p-6 sm:p-7 relative overflow-hidden border border-cyan-500/25">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">${escapeHtml(store.category)}</span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                    <i class="fa-solid fa-star text-[11px]"></i> ${store.rating || '5.0'} GMB Rating
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    SEO/GEO: ${store.seoScore || 95}/100
+                  </span>
+                </div>
+                <h2 class="font-display text-3xl font-bold text-white">${escapeHtml(store.name)}</h2>
+                <p class="text-sm text-slate-300 flex items-center gap-2">
+                  <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                  ${escapeHtml(store.location)} • <span class="text-slate-400">${escapeHtml(store.landmark)}</span>
+                </p>
+                <p class="text-xs text-slate-400 max-w-2xl"><strong class="text-slate-200">USP:</strong> ${escapeHtml(store.usp)}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${(store.keywords || []).map(k => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-950/70 border border-white/10 text-cyan-200">${escapeHtml(k)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Store Internal Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button onclick="setStoreTab('posts')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${activeStoreTab==='posts' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'glass text-slate-400 hover:text-white'}">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Daily Posts & AI-SEO
+            </button>
+            <button onclick="setStoreTab('reviews')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${activeStoreTab==='reviews' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'glass text-slate-400 hover:text-white'}">
+              <i class="fa-solid fa-comments"></i> Reviews & Reply Manager
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sPending > 0 ? 'bg-amber-500/30 text-amber-200' : 'bg-emerald-500/20 text-emerald-300'}">${sPending}</span>
+            </button>
+            <button onclick="setStoreTab('settings')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${activeStoreTab==='settings' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : 'glass text-slate-400 hover:text-white'}">
+              <i class="fa-solid fa-gear"></i> Store Settings & GitHub JSON
+            </button>
+          </div>
+
+          <!-- Active Tab Content -->
+          ${tabContent}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------
+    // VIEW 3: GLOBAL REVIEW INBOX
+    // -----------------------------------------
+    function renderGlobalInboxHTML() {
+      const filtered = reviews.filter(r => {
+        if (inboxStoreFilter !== 'all' && r.storeId !== inboxStoreFilter) return false;
+        if (inboxStatusFilter === 'pending' && r.replied) return false;
+        if (inboxStatusFilter === 'replied' && !r.replied) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Global Review <span class="gradient-text">Inbox</span></h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Manage & craft local-SEO replies for every incoming GMB review across all stores</p>
+            </div>
+            <button onclick="openAddReviewModal()" class="neon-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2 w-fit">
+              <i class="fa-solid fa-plus"></i> Add Incoming Review
+            </button>
+          </div>
+
+          <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select onchange="inboxStoreFilter = this.value; render();" class="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="all" ${inboxStoreFilter==='all'?'selected':''}>All Stores</option>
+                ${stores.map(s => `<option value="${s.id}" ${inboxStoreFilter===s.id?'selected':''}>${escapeHtml(s.name)}</option>`).join('')}
+              </select>
+              <div class="flex items-center gap-1.5 bg-slate-950/70 p-1 rounded-xl border border-white/10">
+                <button onclick="inboxStatusFilter='all'; render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${inboxStatusFilter==='all'?'bg-cyan-500/20 text-cyan-300':'text-slate-400 hover:text-white'}">All</button>
+                <button onclick="inboxStatusFilter='pending'; render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${inboxStatusFilter==='pending'?'bg-amber-500/20 text-amber-300':'text-slate-400 hover:text-white'}">Pending</button>
+                <button onclick="inboxStatusFilter='replied'; render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${inboxStatusFilter==='replied'?'bg-emerald-500/20 text-emerald-300':'text-slate-400 hover:text-white'}">Replied</button>
+              </div>
+            </div>
+            <span class="text-xs text-slate-400 font-semibold">${filtered.length} review(s) shown</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5">
+            ${filtered.length ? filtered.map(r => {
+              const store = stores.find(s => s.id === r.storeId);
+              return renderReviewCardHTML(r, store, true);
+            }).join('') : `<div class="glass rounded-2xl p-10 text-center text-slate-400">No reviews match your filter.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // Reusable Review Card with AI SEO Reply Generator
+    function renderReviewCardHTML(r, store, showStoreBadge = false) {
+      const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+      return `
+        <div class="glass rounded-3xl p-5 sm:p-6 border ${r.replied ? 'border-emerald-500/25' : 'border-amber-500/25'} space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display text-lg font-bold text-white">${escapeHtml(r.author)}</span>
+                <span class="text-amber-400 text-sm tracking-wide">${stars}</span>
+                <span class="text-xs text-slate-400">• ${escapeHtml(r.date)}</span>
+                ${showStoreBadge && store ? `
+                  <button onclick="navigateTo('store', '${store.id}', 'reviews')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+                    ${escapeHtml(store.name)}
+                  </button>
+                ` : ''}
+              </div>
+              <p class="text-sm text-slate-200 mt-2 leading-relaxed">"${escapeHtml(r.text)}"</p>
+            </div>
+            <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-xl flex items-center gap-1.5 ${r.replied ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+              <i class="fa-solid ${r.replied ? 'fa-circle-check' : 'fa-clock'}"></i>
+              ${r.replied ? 'Replied' : 'Pending Reply'}
+            </span>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-reply"></i> Owner SEO Reply
+              </label>
+              <button onclick="generateAiSeoReply('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Generate SEO Reply
+              </button>
+            </div>
+
+            <textarea
+              id="reply-input-${r.id}"
+              rows="3"
+              placeholder="Write or click 'AI Generate SEO Reply' to craft a keyword-rich local SEO response..."
+              class="w-full p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-cyan-400 resize-y"
+            >${escapeHtml(r.reply || '')}</textarea>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="copyReplyText('${r.id}')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-500/30 text-slate-200 hover:text-cyan-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-copy"></i> Copy Reply
+              </button>
+              <button onclick="saveReviewReply('${r.id}')" class="neon-btn px-5 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-check-double"></i> Save & Mark as Replied
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Smart Local-SEO Reply Generator
+    function generateAiSeoReply(reviewId) {
+      const r = reviews.find(item => item.id === reviewId);
+      if (!r) return;
+      const store = stores.find(s => s.id === r.storeId);
+      if (!store) return;
+
+      const kw1 = (store.keywords && store.keywords[0]) || store.category;
+      const kw2 = (store.keywords && store.keywords[1]) || store.location;
+      const authorFirst = r.author.split(' ')[0];
+
+      let generated = '';
+      if (r.rating >= 4) {
+        if (store.id === 'store-patel-turf' && r.text.toLowerCase().includes('8 to 9')) {
+          generated = `Thank you so much ${authorFirst} for the awesome 5-star review! We are thrilled that you and your squad enjoyed your 8 to 9 PM slot at ${store.name}, ${store.location}. As one of the biggest turf arenas in Patna with high ceilings and bright night floodlights for box cricket, we always aim to give players a top-tier match experience. See you again soon for your next game!`;
+        } else if (r.text.trim().length <= 10) {
+          generated = `Thank you so much for the 5-star rating, ${authorFirst}! We are glad you had a great experience at ${store.name} (${store.landmark}, ${store.location}). Whether you are looking for ${kw1} or quality service with ${kw2}, we are always happy to welcome you back!`;
+        } else {
+          generated = `Thank you so much ${authorFirst} for your wonderful ${r.rating}-star feedback! We truly appreciate your support for ${store.name} in ${store.location} (${store.landmark}). Delivering top-quality ${kw1} and memorable experiences is our priority — looking forward to welcoming you again soon!`;
+        }
+      } else {
+        generated = `Thank you for sharing your honest feedback, ${authorFirst}. At ${store.name} (${store.location}), we take customer experience seriously and would love to make things right for you. Please reach out to our store team directly so we can assist you promptly!`;
+      }
+
+      const textarea = document.getElementById(`reply-input-${reviewId}`);
+      if (textarea) {
+        textarea.value = generated;
+        r.reply = generated;
+        saveState();
+        showToast(`AI SEO reply crafted for ${r.author}!`, 'purple');
+      }
+    }
+
+    function saveReviewReply(reviewId) {
+      const r = reviews.find(item => item.id === reviewId);
+      if (!r) return;
+      const textarea = document.getElementById(`reply-input-${reviewId}`);
+      const val = textarea ? textarea.value.trim() : '';
+      if (!val) {
+        showToast('Please enter or generate a reply first.', 'rose');
+        return;
+      }
+      r.reply = val;
+      r.replied = true;
+      saveState();
+      render();
+      showToast(`Reply saved & marked as Replied for ${r.author}!`, 'emerald');
+    }
+
+    function copyReplyText(reviewId) {
+      const textarea = document.getElementById(`reply-input-${reviewId}`);
+      const val = textarea ? textarea.value.trim() : '';
+      if (!val) {
+        showToast('No reply text to copy yet.', 'rose');
+        return;
+      }
+      copyToClipboard(val, 'SEO reply copied to clipboard!');
+    }
+
+    // Store & Post Actions
+    function copyStorePost(storeId) {
+      const p = posts.find(item => item.storeId === storeId);
+      if (!p) return;
+      copyToClipboard(`${p.headline}\n\n${p.description}`, 'GMB post copied!');
+    }
+
+    function togglePostStatus(postId) {
+      const p = posts.find(item => item.id === postId);
+      if (!p) return;
+      p.posted = !p.posted;
+      saveState();
+      render();
+      showToast(p.posted ? 'Marked as Posted Today!' : 'Moved back to Pending', p.posted ? 'emerald' : 'purple');
+    }
+
+    function downloadSinglePost(storeId) {
+      const store = stores.find(s => s.id === storeId);
+      const p = posts.find(item => item.storeId === storeId);
+      if (!store || !p) return;
+      const content =
+`STORE: ${store.name}
+LOCATION: ${store.location} (${store.landmark})
+DATE: ${p.date}
+
+HEADLINE:
+${p.headline}
+
+DESCRIPTION:
+${p.description}
+
+AI-SEO / GEO TIP:
+${p.ai_seo_tip}
+
+IMAGE PROMPT:
+${p.image_prompt}`;
+      triggerDownload(content, `${slugify(store.name)}_${slugify(p.date)}.txt`, 'text/plain');
+      showToast(`Downloaded .txt for ${store.name}`, 'emerald');
+    }
+
+    // Exports
+    function downloadStoresJSON() {
+      const exportData = stores.map(({ name, location, landmark, category, keywords, usp }) => ({
+        name, location, landmark, category, keywords, usp
+      }));
+      triggerDownload(JSON.stringify(exportData, null, 2), 'stores.json', 'application/json');
+      showToast('Downloaded stores.json for GitHub Actions!', 'cyan');
+    }
+
+    function downloadReviewsJSON() {
+      triggerDownload(JSON.stringify(reviews, null, 2), 'reviews.json', 'application/json');
+      showToast('Exported all reviews to reviews.json!', 'amber');
+    }
+
+    // Modals
+    function openAddStoreModal() {
+      document.getElementById('storeModal').classList.remove('hidden');
+      document.getElementById('storeModal').classList.add('flex');
+    }
+    function closeAddStoreModal() {
+      document.getElementById('storeModal').classList.add('hidden');
+      document.getElementById('storeModal').classList.remove('flex');
+    }
+
+    function openAddReviewModal(defaultStoreId = null) {
+      const select = document.getElementById('rStoreId');
+      select.innerHTML = stores.map(s => `<option value="${s.id}" ${s.id === (defaultStoreId || activeStoreId) ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+      document.getElementById('reviewModal').classList.remove('hidden');
+      document.getElementById('reviewModal').classList.add('flex');
+    }
+    function closeAddReviewModal() {
+      document.getElementById('reviewModal').classList.add('hidden');
+      document.getElementById('reviewModal').classList.remove('flex');
+    }
+
+    // Handlers
+    function handleAddStore(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const category = document.getElementById('fCategory').value.trim();
+      const location = document.getElementById('fLocation').value.trim();
+      const landmark = document.getElementById('fLandmark').value.trim();
+      const keywords = document.getElementById('fKeywords').value.split(',').map(k => k.trim()).filter(Boolean);
+      const usp = document.getElementById('fUsp').value.trim();
+
+      const id = 'store-' + slugify(name) + '-' + Date.now().toString().slice(-4);
+      const accents = ['cyan', 'purple', 'emerald', 'amber'];
+      const accent = accents[stores.length % accents.length];
+
+      stores.unshift({ id, name, category, location, landmark, keywords, usp, rating: 5.0, seoScore: 95, accent });
+      posts.unshift({
+        id: 'post-' + id,
+        storeId: id,
+        date: todayLabel,
+        headline: `${location} Mein Best ${category} — ${name} Ready Hai!`,
+        description: `Agar aap ${location} (${landmark}) mein trusted ${keywords[0] || category} dhoondh rahe hain, toh ${name} aapki pehli pasand ho sakta hai.\n\nHamara focus hai: ${usp}. Quality aur local trust ke saath aaj hi store visit karein!`,
+        ai_seo_tip: `Q&A Section mein add karein: "Where can I find ${keywords[0] || category} in ${location}?" aur answer mein ${name} + ${landmark} mention karein.`,
+        image_prompt: `Modern commercial photography of ${name}, a welcoming ${category} in ${location}, India, clean branding, warm natural lighting, 4k.`,
+        posted: false
+      });
+
+      saveState();
+      e.target.reset();
+      closeAddStoreModal();
+      navigateTo('store', id, 'posts');
+      showToast(`"${name}" onboarded! Welcome to its Store Hub.`, 'emerald');
+    }
+
+    function handleUpdateStore(e, storeId) {
+      e.preventDefault();
+      const store = stores.find(s => s.id === storeId);
+      if (!store) return;
+      store.name = document.getElementById('editName').value.trim();
+      store.category = document.getElementById('editCategory').value.trim();
+      store.location = document.getElementById('editLocation').value.trim();
+      store.landmark = document.getElementById('editLandmark').value.trim();
+      store.keywords = document.getElementById('editKeywords').value.split(',').map(k => k.trim()).filter(Boolean);
+      store.usp = document.getElementById('editUsp').value.trim();
+      saveState();
+      render();
+      showToast('Store settings updated!', 'emerald');
+    }
+
+    function handleAddReview(e) {
+      e.preventDefault();
+      const storeId = document.getElementById('rStoreId').value;
+      const author = document.getElementById('rAuthor').value.trim();
+      const rating = parseInt(document.getElementById('rRating').value, 10);
+      const text = document.getElementById('rText').value.trim();
+
+      reviews.unshift({
+        id: 'rev-' + Date.now(),
+        storeId,
+        author,
+        rating,
+        text,
+        date: 'Just now',
+        reply: '',
+        replied: false
+      });
+
+      saveState();
+      e.target.reset();
+      closeAddReviewModal();
+      render();
+      showToast(`Added review from ${author} to Inbox!`, 'amber');
+    }
+
+    // Utilities
+    function copyToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg, 'cyan');
+      } catch (err) {
+        showToast('Copy failed', 'rose');
+      }
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(message, color = 'cyan') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        cyan: 'border-cyan-400/50 text-cyan-200 bg-slate-900/95',
+        emerald: 'border-emerald-400/50 text-emerald-200 bg-slate-900/95',
+        purple: 'border-purple-400/50 text-purple-200 bg-slate-900/95',
+        amber: 'border-amber-400/50 text-amber-200 bg-slate-900/95',
+        rose: 'border-rose-400/50 text-rose-200 bg-slate-900/95'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto animate-pop flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold backdrop-blur-md ${styles[color] || styles.cyan}`;
+      el.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function slugify(str) { return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
+    function escapeHtml(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function escapeJs(str) { return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n'); }
+
+    // Initial Boot
+    render();
+  </script>
+</body>
+</html>
